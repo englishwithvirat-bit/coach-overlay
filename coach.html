@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Coach Panel</title>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<style>
+body{
+ font-family:Arial;
+ padding:20px;
+}
+textarea{
+ width:100%;
+ font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Coach Panel</h2>
+
+<textarea id="text" rows="6" placeholder="Type hints here..."></textarea>
+<br><br>
+
+Font Size:
+<input type="range" id="size" min="20" max="80" value="40">
+
+<script>
+
+// 🔴 PASTE YOUR FIREBASE CONFIG BELOW
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAyFoc6ZiClnsY04bZHFopsuTint9Xo_tc",
+  authDomain: "coach-overlay-a5d67.firebaseapp.com",
+  databaseURL: "https://coach-overlay-a5d67-default-rtdb.firebaseio.com",
+  projectId: "coach-overlay-a5d67",
+  storageBucket: "coach-overlay-a5d67.firebasestorage.app",
+  messagingSenderId: "249002300154",
+  appId: "1:249002300154:web:d2652ba2e3491c6e96ef43"
+};
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+
+const id = new URLSearchParams(location.search).get("id") || "default";
+
+const ref = db.ref("sessions/"+id);
+
+document.getElementById("text").oninput = e=>{
+  ref.update({ text:e.target.value });
+};
+
+document.getElementById("size").oninput = e=>{
+  ref.update({ size:e.target.value });
+};
+
+</script>
+
+</body>
+</html>
